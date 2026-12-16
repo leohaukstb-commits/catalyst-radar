@@ -1,0 +1,4 @@
+yfinance>=0.2
+# LLM providers (depending on your choice in .env; installing both does no harm)
+anthropic>=1.0
+openai>=1.0

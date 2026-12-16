@@ -1,0 +1,60 @@
+/* Forecast Terminal — design tokens */
+:root, [data-theme="terminal"] {
+  --bg-000: #0b0e11;
+  --bg-100: #11151a;
+  --bg-200: #1a2028;
+  --line: #232a33;
+  --line-strong: #5b6676;
+  --ink: #e6e9ee;
+  --ink-muted: #a9b2bf;
+  --ink-faint: #8590a0;
+  --accent: #f5a524;
+  --accent-soft: #2d2210;
+  --on-accent: #0b0e11;
+  --focus: var(--accent);
+  --up: #3fd68f;
+  --up-soft: #10291e;
+  --down: #ff6363;
+  --down-soft: #2e1416;
+  --prob: #6cb6ff;
+  --prob-soft: #132538;
+}
+[data-theme="paper"] {
+  --bg-000: #f6f7f9;
+  --bg-100: #ffffff;
+  --bg-200: #eef0f3;
+  --line: #e1e4e8;
+  --line-strong: #8a929d;
+  --ink: #12161b;
+  --ink-muted: #4a5360;
+  --ink-faint: #5f6875;
+  --accent: #9a5b00;
+  --accent-soft: #fbf0dc;
+  --on-accent: #ffffff;
+  --focus: var(--accent);
+  --up: #0b7d4c;
+  --up-soft: #e3f4ec;
+  --down: #c4302b;
+  --down-soft: #fbe7e6;
+  --prob: #1f6fd1;
+  --prob-soft: #e4eefb;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-0: 0px;
+  --radius-sm: 2px;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+.display { font-family: var(--font-sans); font-size: 28px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em; }
+.title { font-family: var(--font-sans); font-size: 18px; line-height: 24px; font-weight: 600; }
+.body { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
+.caption { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 400; }
+.data-xl { font-family: var(--font-mono); font-size: 32px; line-height: 36px; font-weight: 500; letter-spacing: -0.02em; }
+.data { font-family: var(--font-mono); font-size: 13px; line-height: 20px; font-weight: 400; }
+.label { font-family: var(--font-mono); font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }

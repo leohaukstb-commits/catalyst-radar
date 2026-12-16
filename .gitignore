@@ -1,0 +1,10 @@
+# Local environment and your own data – not part of the repo
+.venv/
+data/
+daten/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+*.log
+prototyp/

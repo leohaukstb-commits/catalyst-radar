@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="terminal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalyst Radar</title>
+<script>
+  // set the theme before the first paint (no flash)
+  try { const t = localStorage.getItem("radar-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="stylesheet" href="ds/tokens.css">
+<link rel="stylesheet" href="ds/bundle.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="pt-tape" id="tape" aria-label="Prices of the watched stocks"></div>
+
+<div class="shell" id="page-list">
+  <header class="top">
+    <div>
+      <h1 class="display">Catalyst Radar</h1>
+      <p class="pt-muted top__lead">Which FDA decisions and court rulings are coming up, how confident the AI is, and what the market has already priced in.</p>
+      <p class="pt-faint caption" id="updated">Loading data …</p>
+    </div>
+    <button type="button" class="pt-btn pt-btn--ghost" id="theme" aria-pressed="false">Paper</button>
+  </header>
+
+  <label class="pt-cmd cmd">
+    <span class="pt-cmd__prompt" aria-hidden="true">&gt;</span>
+    <input class="pt-cmd__input" id="search" type="search" placeholder="Search company or ticker, e.g. MLYS" aria-label="Search company or ticker">
+    <span class="pt-cmd__hint"><span class="pt-kbd">/</span> to search</span>
+  </label>
+
+  <section class="stats" aria-label="Overview">
+    <div class="pt-stat"><div class="pt-stat__label">Events · 30 days</div><div class="pt-stat__row"><span class="pt-stat__value" id="s-soon">–</span></div><div class="pt-stat__hint" id="s-soon-hint">FDA decisions and court dates in the next month</div></div>
+    <div class="pt-stat"><div class="pt-stat__label">Signals</div><div class="pt-stat__row"><span class="pt-stat__value" id="s-signals">–</span></div><div class="pt-stat__hint" id="s-signals-hint">AI clearly differs from the market</div></div>
+    <div class="pt-stat"><div class="pt-stat__label">Decided</div><div class="pt-stat__row"><span class="pt-stat__value" id="s-decided">–</span></div><div class="pt-stat__hint">Events that have already been decided</div></div>
+    <div class="pt-stat"><div class="pt-stat__label">AI hit rate</div><div class="pt-stat__row"><span class="pt-stat__value" id="s-score">–</span></div><div class="pt-stat__hint" id="s-score-hint">No decision evaluated yet</div></div>
+  </section>
+
+  <section class="pt-panel" aria-labelledby="t-radar">
+    <header class="pt-panel__bar"><span class="pt-live" id="live" aria-label="Data current"></span><span class="pt-panel__title" id="t-radar">Upcoming events</span><span class="pt-panel__meta" id="radar-meta"></span></header>
+    <div class="filters"><div class="tabgroup" role="tablist" aria-label="Filter">
+      <button role="tab" class="pt-btn" id="f-soon" data-filter="soon" aria-selected="true">Upcoming <span class="count"></span></button>
+      <button role="tab" class="pt-btn pt-btn--ghost" id="f-signals" data-filter="signals" aria-selected="false" tabindex="-1">Signals <span class="count"></span></button>
+      <button role="tab" class="pt-btn pt-btn--ghost" id="f-decided" data-filter="decided" aria-selected="false" tabindex="-1">Decided <span class="count"></span></button>
+      <button role="tab" class="pt-btn pt-btn--ghost" id="f-all" data-filter="all" aria-selected="false" tabindex="-1">All <span class="count"></span></button>
+      </div>
+      <div class="kindfilter" role="group" aria-label="Type of event">
+        <button type="button" class="pt-btn pt-btn--ghost" data-kind="" aria-pressed="true">All types</button>
+        <button type="button" class="pt-btn pt-btn--ghost" data-kind="FDA" aria-pressed="false">FDA</button>
+        <button type="button" class="pt-btn pt-btn--ghost" data-kind="COURT" aria-pressed="false">§ Court</button>
+      </div>
+    </div>
+    <div class="pt-panel__body--flush" id="list" role="tabpanel" aria-labelledby="f-soon" aria-live="polite">
+      <div class="skeleton" aria-busy="true" aria-label="Loading data"><div></div><div></div><div></div></div>
+    </div>
+  </section>
+
+  <div class="two">
+    <section class="pt-panel" aria-labelledby="t-score">
+      <header class="pt-panel__bar"><span class="pt-panel__title" id="t-score">Scorecard</span><span class="pt-panel__meta">How good is the AI?</span></header>
+      <div class="pt-panel__body" id="scorecard"><p class="pt-muted">Loading …</p></div>
+    </section>
+    <section class="pt-panel" aria-labelledby="t-howto">
+      <header class="pt-panel__bar"><span class="pt-panel__title" id="t-howto">How to read this</span></header>
+      <div class="pt-panel__body legend">
+        <p><span class="pt-prob-text pt-mono">68 %</span> Chance: how likely the AI thinks an FDA approval is, or, for court cases, a ruling in the company's favor.</p>
+        <p><span class="pt-mono">│</span> Market: this probability is already reflected in the share price.</p>
+        <p><span class="pt-badge pt-badge--long">▲ Long</span> / <span class="pt-badge pt-badge--short">▼ Short</span> The AI clearly differs from the market and is reasonably confident.</p>
+        <p><span class="pt-badge">○ Watch</span> Not enough difference to the market. This is the normal case.</p>
+        <p><span class="pt-mono">±14 %</span> Move: how much the price is expected to swing until after the event, according to options.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="pt-note"><span class="pt-note__tag">Note</span><span>All signals are hypotheses of a program for a paper portfolio. Not investment advice, no recommendation to buy or sell. Data: SEC, Yahoo, Google News, ClinicalTrials.gov, openFDA, PubMed, Polymarket; estimates by an LLM.</span></div>
+</div>
+
+<main class="shell" id="page-detail" hidden aria-labelledby="d-title"></main>
+
+<script src="app.js"></script>
+<script src="detail.js"></script>
+</body>
+</html>
